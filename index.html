@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it" style="color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MarsTransfer Studio — Lambert Solver &amp; NASA Porkchop Plot</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="viewport-pane">
+        <div id="canvas-container" class="canvas-container"></div>
+
+        <header class="hud-header">
+          <div class="brand-row">
+            <span class="brand-dot"></span>
+            <div>
+              <h1 class="brand-title">MARSTRANSFER STUDIO</h1>
+              <p class="brand-sub">UNIVERSAL-VARIABLE LAMBERT SOLVER · JPL J2000 EPHEMERIS · PORKCHOP PLOT</p>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span id="badge-window" class="pill gold">FINESTRA 2026–2027</span>
+            <span id="badge-c3" class="pill cyan">C₃: 0.0 km²/s²</span>
+            <span id="badge-dv" class="pill ok">ΔV TOTALE: 0.00 km/s</span>
+          </div>
+        </header>
+
+        <section class="bottom-hud">
+          <div class="b-item"><span>Data Lancio (Terra)</span><strong id="hud-launch" class="mono">2026-11-01</strong></div>
+          <div class="b-item"><span>Data Arrivo (Marte)</span><strong id="hud-arrival" class="mono">2027-07-01</strong></div>
+          <div class="b-item"><span>Tempo di Volo (TOF)</span><strong id="hud-tof" class="mono gold-text">240 gg</strong></div>
+          <div class="b-item"><span>v∞ Partenza / Arrivo</span><strong id="hud-vinf" class="mono cyan-text">3.1 / 2.8 km/s</strong></div>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="kicker">INTERPLANETARY MISSION DESIGN · EARTH → MARS</div>
+          <h2 class="title">Ottimizzatore Finestre di Lancio</h2>
+        </div>
+
+        <section class="panel-section">
+          <h3 class="sec-label">Finestra Sinodica Terra–Marte</h3>
+          <div class="win-tabs">
+            <button type="button" class="win-btn active" data-win="2026">2026–2027</button>
+            <button type="button" class="win-btn" data-win="2028">2028–2029</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="pork-head">
+            <h3 class="sec-label">NASA Porkchop Plot (Clicca per esplorare!)</h3>
+            <button type="button" id="btn-optimal" class="opt-btn">★ Ottimo Globale</button>
+          </div>
+          <div class="porkchop-wrap">
+            <canvas id="porkchop-canvas" class="porkchop-canvas"></canvas>
+          </div>
+          <p class="pork-hint">Asse X: Data Lancio · Asse Y: Tempo di Volo (140–380 gg) · Colore: ΔV Totale (km/s)</p>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-k">Energia Lancio C₃</span>
+            <strong id="k-c3" class="kpi-v mono gold-text">0.00 km²/s²</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">ΔV Totale (LEO→LMO)</span>
+            <strong id="k-total" class="kpi-v mono emerald-text">0.00 km/s</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">TMI ΔV (LEO 400 km)</span>
+            <strong id="k-tmi" class="kpi-v mono cyan-text">0.00 km/s</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">MOI ΔV (LMO 400 km)</span>
+            <strong id="k-moi" class="kpi-v mono">0.00 km/s</strong>
+          </div>
+        </section>
+
+        <footer class="legend">
+          <span><i class="dot dot-blue"></i>Orbita Terra (1.0 AU)</span>
+          <span><i class="dot dot-red"></i>Orbita Marte (1.52 AU)</span>
+          <span><i class="dot dot-emerald"></i>Traiettoria Lambert</span>
+        </footer>
+        <div class="copyright-bar">
+          © 2026 Lorenzo Cabiddu ·
+          <a href="https://github.com/lolli06" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/lorenzocabiddu" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+          All Rights Reserved
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
